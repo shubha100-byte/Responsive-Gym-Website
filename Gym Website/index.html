@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IRON PUMP | Ultimate Fitness Hub</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="dark-theme">
+    <header class="navbar">
+      <div class="logo">IRON<span>PUMP</span></div>
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+      <nav>
+        <ul class="nav-links" id="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <button id="theme-toggle" class="theme-btn">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="btn-nav" onclick="openModal('signin-modal')">
+          <i class="fa-solid fa-user"></i> Sign In
+        </button>
+        <button class="cart-icon-btn" onclick="openModal('cart-modal')">
+          <i class="fa-solid fa-cart-shopping"></i
+          ><span id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>NO PAIN, <br /><span>NO GAIN.</span></h1>
+        <p>
+          Transform your body with India's most advanced gym and professional
+          trainers.
+        </p>
+        <a href="#shop" class="btn-primary">Explore Supplement Store</a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="about-text">
+        <h2>WHY CHOOSE US?</h2>
+        <p>
+          We don't just make you exercise; we change your lifestyle. We have
+          premium bodybuilding equipment and certified trainers.
+        </p>
+        <div class="features">
+          <div class="feat-item">
+            <i class="fa-solid fa-dumbbell"></i> Modern Equipment
+          </div>
+          <div class="feat-item">
+            <i class="fa-solid fa-heart-pulse"></i> Cardio & Yoga
+          </div>
+        </div>
+      </div>
+      <div class="about-img">
+        <img src="assets/images/about-image.jpg" alt="Bodybuilder Training" />
+      </div>
+    </section>
+
+    <section id="services" class="services-section">
+      <h2 class="section-title">OUR PREMIUM <span>SERVICES</span></h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fa-solid fa-user-ninja"></i>
+          <h3>Personal Coaching</h3>
+          <p>
+            One-on-one guidance from certified bodybuilders who will improve
+            your posture and strength.
+          </p>
+        </div>
+        <div class="service-card">
+          <i class="fa-solid fa-plate-wheat"></i>
+          <h3>Diet & Nutrition</h3>
+          <p>
+            Customized diet plans tailored to your muscle-gain or weight-loss
+            goals.
+          </p>
+        </div>
+        <div class="service-card">
+          <i class="fa-solid fa-circle-h"></i>
+          <h3>Steam & Spa</h3>
+          <p>
+            Steam bath facility for deep muscle recovery after heavy lifting and
+            intense workouts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="schedule-section">
+      <h2 class="section-title">WORKOUT <span>SCHEDULE</span></h2>
+      <div class="schedule-tabs">
+        <button class="tab-btn active" onclick="switchSchedule(event, 'mon')">
+          Mon / Tue
+        </button>
+        <button class="tab-btn" onclick="switchSchedule(event, 'wed')">
+          Wed / Thu
+        </button>
+        <button class="tab-btn" onclick="switchSchedule(event, 'fri')">
+          Fri / Sat
+        </button>
+      </div>
+      <div class="schedule-content">
+        <div id="schedule-box" class="schedule-box">
+          <div class="schedule-item">
+            <strong>06:00 AM - 08:00 AM</strong>
+            <p>Chest & Triceps (Heavy Muscle Build)</p>
+          </div>
+          <div class="schedule-item">
+            <strong>05:00 PM - 08:00 PM</strong>
+            <p>Crossfit & Powerlifting</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+      <h2 class="section-title">IRON <span>GALLERY</span></h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="assets/images/g1.jpg" alt="Gym Pic 1" />
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/g2.jpg" alt="Gym Pic 2" />
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/g3.jpg" alt="Gym Pic 3" />
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/g4.jpg" alt="Gym Pic 4" />
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="shop-section">
+      <h2 class="section-title">SUPPLEMENT <span>STORE</span></h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="assets/images/p1.jpg" alt="Whey Protein" />
+          <h3>Premium Whey Protein (1kg)</h3>
+          <p class="p-desc">
+            High quality fast-absorbing protein for hardcore muscle recovery.
+          </p>
+          <div class="p-price">₹3,499</div>
+          <button
+            class="btn-primary"
+            onclick="addToCart('Premium Whey Protein', 3499)"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="product-card">
+          <img src="assets/images/p2.jpg" alt="Isolate Protein" />
+          <h3>ISO Pure Muscle Isolate (1kg)</h3>
+          <p class="p-desc">
+            Zero carb pure protein isolated formula for lean muscle growth.
+          </p>
+          <div class="p-price">₹4,899</div>
+          <button
+            class="btn-primary"
+            onclick="addToCart('ISO Pure Muscle Isolate', 4899)"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="product-card">
+          <img src="assets/images/p3.jpg" alt="Creatine" />
+          <h3>Creatine Monohydrate (250g)</h3>
+          <p class="p-desc">
+            Boost your strength, endurance and overall muscle volume instantly.
+          </p>
+          <div class="p-price">₹999</div>
+          <button
+            class="btn-primary"
+            onclick="addToCart('Creatine Monohydrate', 999)"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+      <h2 class="section-title">FREQUENTLY ASKED <span>QUESTIONS</span></h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            What are the gym timings? <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              We are open from 5:00 AM to 11:00 PM. On Sundays we operate on a
+              half-day schedule (06:00 AM - 12:00 PM).
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            Do you offer a free trial? <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Yes! You can take a complimentary 2-day workout trial before
+              choosing any plan.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            Are supplement products genuine?
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Absolutely. All products in our store are 100% authentic and come
+              directly from official importers; you can even scan them to
+              verify.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials-section">
+      <h2 class="section-title">SUCCESS <span>STORIES</span></h2>
+      <div class="testimonials-grid">
+        <div class="review-card">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+            ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+            ><i class="fa-solid fa-star"></i>
+          </div>
+          <p>
+            "I gained 12 kg of muscle in 6 months here. The trainers are very
+            helpful and the atmosphere is extremely energetic!"
+          </p>
+          <h4>- Rahul Sharma (Bodybuilder)</h4>
+        </div>
+        <div class="review-card">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+            ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+            ><i class="fa-solid fa-star"></i>
+          </div>
+          <p>
+            "Iron Pump's supplement store is the best. You can get genuine whey
+            protein at a reasonable price, and the results have been excellent."
+          </p>
+          <h4>- Aman Verma</h4>
+        </div>
+      </div>
+    </section>
+
+    <section id="bmi" class="bmi-section">
+      <div class="bmi-container">
+        <h2>Calculate Your <span>BMI</span></h2>
+        <div class="bmi-inputs">
+          <input type="number" id="weight" placeholder="Weight (kg)" />
+          <input type="number" id="height" placeholder="Height (cm)" />
+          <button onclick="calculateBMI()" class="btn-primary">
+            Calculate
+          </button>
+        </div>
+        <div id="bmi-result" class="result-box">
+          <span id="bmi-value">00.0</span>
+          <p id="bmi-status">Enter your details</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="signin-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('signin-modal')"
+          >&times;</span
+        >
+
+        <div class="auth-tabs">
+          <button
+            id="login-tab-btn"
+            class="auth-tab-btn active"
+            onclick="switchAuthTab('login')"
+          >
+            Sign In
+          </button>
+          <button
+            id="register-tab-btn"
+            class="auth-tab-btn"
+            onclick="switchAuthTab('register')"
+          >
+            Register
+          </button>
+        </div>
+
+        <div id="login-form-zone">
+          <form onsubmit="handleLogin(event)">
+            <input
+              type="email"
+              placeholder="Email Address"
+              required
+              class="modal-input"
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              required
+              class="modal-input"
+            />
+            <button type="submit" class="btn-primary modal-btn">Login</button>
+          </form>
+          <p class="auth-switch-text">
+            Don't have an account?
+            <span onclick="switchAuthTab('register')">Register here</span>
+          </p>
+        </div>
+
+        <div id="register-form-zone" style="display: none">
+          <form onsubmit="handleRegister(event)">
+            <input
+              type="text"
+              placeholder="Full Name"
+              required
+              class="modal-input"
+            />
+            <input
+              type="email"
+              placeholder="Email Address"
+              required
+              class="modal-input"
+            />
+            <input
+              type="tel"
+              placeholder="Phone Number"
+              required
+              class="modal-input"
+            />
+            <input
+              type="password"
+              placeholder="Create Password"
+              required
+              class="modal-input"
+            />
+            <button type="submit" class="btn-primary modal-btn">
+              Create Account
+            </button>
+          </form>
+          <p class="auth-switch-text">
+            Already have an account?
+            <span onclick="switchAuthTab('login')">Sign In here</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="cart-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('cart-modal')"
+          >&times;</span
+        >
+        <h2>Your Shopping <span>Cart</span></h2>
+        <div id="cart-items-container">
+          <p style="color: var(--text-muted)">Your cart is empty.</p>
+        </div>
+        <div class="cart-total-box">
+          <h3>Total: ₹<span id="cart-total-price">0</span></h3>
+          <button class="btn-primary modal-btn" onclick="checkout()">
+            Proceed to Buy
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section
+      id="plan-generator"
+      class="sections-padding"
+      style="padding: 60px 8%"
+    >
+      <div
+        class="section-header"
+        style="text-align: center; margin-bottom: 40px"
+      >
+        <h2>Instant <span>Workout Planner</span></h2>
+        <p style="color: var(--text-muted)">
+          Select your fitness goal to get an instant routine roadmap.
+        </p>
+      </div>
+      <div
+        style="
+          max-width: 600px;
+          margin: 0 auto;
+          background: var(--card-bg);
+          padding: 30px;
+          border-radius: 8px;
+          border: 1px solid var(--border-color);
+        "
+      >
+        <label style="display: block; margin-bottom: 10px; font-weight: 600"
+          >Choose Your Fitness Goal:</label
+        >
+        <select
+          id="user-fitness-goal"
+          class="modal-input"
+          style="
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 20px;
+          "
+        >
+          <option value="build">Muscle Building (Hypertrophy)</option>
+          <option value="lean">Fat Loss & Shredding</option>
+          <option value="strength">Power & Strength Lifter</option>
+        </select>
+        <button
+          class="btn-primary"
+          style="width: 100%; padding: 12px"
+          onclick="generateWorkoutPlan()"
+        >
+          Generate My Plan 🔥
+        </button>
+
+        <div
+          id="generated-plan-box"
+          style="
+            margin-top: 25px;
+            padding: 15px;
+            background: var(--bg-color);
+            border-left: 4px solid #ff3333;
+            display: none;
+            border-radius: 4px;
+          "
+        ></div>
+      </div>
+    </section>
+
+    <section
+      id="user-reviews"
+      class="sections-padding"
+      style="padding: 60px 8%; background: rgba(255, 255, 255, 0.02)"
+    >
+      <div
+        class="section-header"
+        style="text-align: center; margin-bottom: 40px"
+      >
+        <h2>Leave a <span>Review</span></h2>
+        <p style="color: var(--text-muted)">
+          Your feedback fuels our iron community.
+        </p>
+      </div>
+      <div
+        style="
+          max-width: 600px;
+          margin: 0 auto;
+          background: var(--card-bg);
+          padding: 30px;
+          border-radius: 8px;
+          border: 1px solid var(--border-color);
+          margin-bottom: 40px;
+        "
+      >
+        <form onsubmit="addUserReview(event)">
+          <input
+            type="text"
+            id="review-name"
+            placeholder="Your Full Name"
+            required
+            class="modal-input"
+            style="
+              width: 100%;
+              padding: 12px;
+              margin-bottom: 15px;
+              background: var(--bg-color);
+              color: var(--text-color);
+              border: 1px solid var(--border-color);
+              border-radius: 6px;
+            "
+          />
+          <textarea
+            id="review-text"
+            placeholder="Share your transformation or gym experience..."
+            required
+            rows="4"
+            style="
+              width: 100%;
+              padding: 12px;
+              margin-bottom: 15px;
+              background: var(--bg-color);
+              color: var(--text-color);
+              border: 1px solid var(--border-color);
+              border-radius: 6px;
+              font-family: inherit;
+              resize: none;
+            "
+          ></textarea>
+          <button
+            type="submit"
+            class="btn-primary"
+            style="width: 100%; padding: 12px"
+          >
+            Submit Live Review 🌟
+          </button>
+        </form>
+      </div>
+      <div
+        id="dynamic-reviews-grid"
+        class="testimonials-grid"
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 20px;
+        "
+      ></div>
+    </section>
+
+    <section
+      id="pricing-calculator"
+      class="sections-padding"
+      style="padding: 60px 8%"
+    >
+      <div
+        class="section-header"
+        style="text-align: center; margin-bottom: 40px"
+      >
+        <h2>Membership <span>Fee Calculator</span></h2>
+        <p style="color: var(--text-muted)">
+          Calculate fees dynamically with custom discounts.
+        </p>
+      </div>
+      <div
+        style="
+          max-width: 600px;
+          margin: 0 auto;
+          background: var(--card-bg);
+          padding: 30px;
+          border-radius: 8px;
+          border: 1px solid var(--border-color);
+        "
+      >
+        <label style="display: block; margin-bottom: 10px; font-weight: 600"
+          >Select Plan Duration:</label
+        >
+        <select
+          id="calc-package"
+          onchange="calculateMembershipPrice()"
+          class="modal-input"
+          style="
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 20px;
+          "
+        >
+          <option value="1500">Monthly Plan (₹1,500/mo)</option>
+          <option value="4000">Quarterly Plan (₹4,000 / 3 Months)</option>
+          <option value="12000">Annual Plan (₹12,000 / 1 Year)</option>
+        </select>
+
+        <label style="display: block; margin-bottom: 10px; font-weight: 600"
+          >Apply Promo Code (Use: <span>IRON20</span> for 20% off):</label
+        >
+        <div style="display: flex; gap: 10px; margin-bottom: 25px">
+          <input
+            type="text"
+            id="calc-coupon"
+            placeholder="Enter coupon code"
+            class="modal-input"
+            style="
+              flex: 1;
+              padding: 12px;
+              background: var(--bg-color);
+              color: var(--text-color);
+              border: 1px solid var(--border-color);
+              border-radius: 6px;
+            "
+          />
+          <button
+            class="btn-primary"
+            style="padding: 0 20px"
+            onclick="calculateMembershipPrice()"
+          >
+            Apply
+          </button>
+        </div>
+
+        <div
+          style="
+            text-align: center;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 20px;
+          "
+        >
+          <h3 style="font-size: 24px">
+            Final Estimated Price:
+            <span>₹<span id="calc-final-total">1500</span></span>
+          </h3>
+          <p
+            id="coupon-message"
+            style="
+              color: #00ff00;
+              font-size: 14px;
+              margin-top: 5px;
+              display: none;
+            "
+          >
+            🎉 20% Discount Applied Successfully!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <h2 class="section-title">GET IN <span>TOUCH</span></h2>
+      <div class="contact-container">
+        <form
+          class="contact-form"
+          onsubmit="
+            event.preventDefault();
+            alert('Message Sent Successfully!');
+          "
+        >
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea
+            rows="5"
+            placeholder="Your Message or Query..."
+            required
+          ></textarea>
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        &copy; 2026 IRON PUMP Gym. Code crafted by a Professional Web Developer.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
